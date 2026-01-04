@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,24 +8,28 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="background-overlay"></div>
 
     <header class="site-header">
-        <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png" alt="Rotasia Chennai 2026 Logo" class="logo">
+        <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
+            alt="Rotasia Chennai 2026 Logo" class="logo">
     </header>
 
     <main class="main-container">
         <div class="form-card">
             <h1 class="form-title">Mr. & Ms. Rotasia</h1>
             <p class="form-subtitle">Register to be the face of Rotasia Chennai 2026</p>
-            
+
             <form id="rotasiaForm" action="#" method="POST" enctype="multipart/form-data">
-                
+
                 <div class="form-group">
                     <label for="fullName">Full Name</label>
                     <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
@@ -48,12 +53,12 @@
 
                 <div class="form-group">
                     <label for="clubName">Rotaract Club Name</label>
-                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC Chennai Towers" required>
+                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC xxx" required>
                 </div>
 
                 <div class="form-group">
                     <label for="district">Rotary International District</label>
-                    <input type="text" id="district" name="district" placeholder="e.g. District 3232" required>
+                    <input type="text" id="district" name="district" placeholder="e.g. District xxx" required>
                 </div>
 
                 <div class="form-row">
@@ -88,7 +93,8 @@
 
                 <div class="form-group">
                     <label for="bio">Why do you want to participate?</label>
-                    <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself in a few words..."></textarea>
+                    <textarea id="bio" name="bio" rows="4"
+                        placeholder="Tell us about yourself in a few words..."></textarea>
                 </div>
 
                 <button type="submit" class="submit-btn">Register Now</button>
@@ -101,6 +107,9 @@
         <p>© 2026 Rotasia Chennai. All Rights Reserved.</p>
     </footer>
 
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
