@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mr. Ms. Rotasia Registration - Rotasia Chennai 2026</title>
+    <title>Registration - Rotasia Chennai 2026</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,87 +19,54 @@
     <div class="background-overlay"></div>
 
     <header class="site-header">
-        <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
-            alt="Rotasia Chennai 2026 Logo" class="logo">
+        <a href="index.html">
+            <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
+                alt="Rotasia Chennai 2026 Logo" class="logo">
+        </a>
     </header>
 
-    <main class="main-container">
-        <div class="form-card">
-            <h1 class="form-title">Mr. & Ms. Rotasia</h1>
-            <p class="form-subtitle">Register to be the face of Rotasia Chennai 2026</p>
+    <main class="main-container home-container">
+        <div class="menu-intro">
+            <h1 class="form-title">Welcome to Rotasia</h1>
+            <p class="form-subtitle">Choose a category to register or participate</p>
+        </div>
 
-            <form id="rotasiaForm" action="#" method="POST" enctype="multipart/form-data">
-
-                <div class="form-group">
-                    <label for="fullName">Full Name</label>
-                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+        <div class="menu-grid">
+            <a href="speed-networking.html" class="menu-card">
+                <div class="menu-icon">🤝</div>
+                <div class="menu-content">
+                    <h2 class="menu-title">Speed Networking</h2>
+                    <p class="menu-desc">Connect with fellow Rotaractors.</p>
                 </div>
+                <span class="menu-arrow">→</span>
+            </a>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="gender">Gender</label>
-                        <select id="gender" name="gender" required>
-                            <option value="" disabled selected>Select gender</option>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="dob">Date of Birth</label>
-                        <input type="date" id="dob" name="dob" required>
-                    </div>
+            <a href="idea-rotaract.html" class="menu-card">
+                <div class="menu-icon">💡</div>
+                <div class="menu-content">
+                    <h2 class="menu-title">My Idea for Rotaract</h2>
+                    <p class="menu-desc">Share your innovative ideas.</p>
                 </div>
+                <span class="menu-arrow">→</span>
+            </a>
 
-                <div class="form-group">
-                    <label for="clubName">Rotaract Club Name</label>
-                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC xxx" required>
+            <a href="open-mic.html" class="menu-card">
+                <div class="menu-icon">🎤</div>
+                <div class="menu-content">
+                    <h2 class="menu-title">Open Mic Contest</h2>
+                    <p class="menu-desc">Showcase your talents.</p>
                 </div>
+                <span class="menu-arrow">→</span>
+            </a>
 
-                <div class="form-group">
-                    <label for="district">Rotary International District</label>
-                    <input type="text" id="district" name="district" placeholder="e.g. District xxx" required>
+            <a href="mr-ms-rotasia.html" class="menu-card featured">
+                <div class="menu-icon">👑</div>
+                <div class="menu-content">
+                    <h2 class="menu-title">Mr. & Ms. Rotasia</h2>
+                    <p class="menu-desc">Register for the flagship personality contest.</p>
                 </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="yourname@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">WhatsApp Number</label>
-                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="instagram">Instagram Handle</label>
-                    <div class="input-icon-wrapper">
-                        <span class="input-icon">@</span>
-                        <input type="text" id="instagram" name="instagram" placeholder="finstein_emp" class="has-icon">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="photo">Upload Your Photo (Portfolio Shot)</label>
-                    <div class="file-upload-wrapper">
-                        <input type="file" id="photo" name="photo" accept="image/*" required>
-                        <div class="file-upload-visual">
-                            <span class="upload-icon">📁</span>
-                            <span class="upload-text">Click to upload or drag & drop</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="bio">Why do you want to participate?</label>
-                    <textarea id="bio" name="bio" rows="4"
-                        placeholder="Tell us about yourself in a few words..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">Register Now</button>
-
-            </form>
+                <span class="menu-arrow">→</span>
+            </a>
         </div>
     </main>
 
@@ -107,9 +74,6 @@
         <p>© 2026 Rotasia Chennai. All Rights Reserved.</p>
     </footer>
 
-    <!-- Supabase Client -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="script.js"></script>
 </body>
 
 </html>
