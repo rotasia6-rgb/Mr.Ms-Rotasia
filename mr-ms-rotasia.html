@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Ms. Rotasia Registration - Rotasia Chennai 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <header class="site-header">
+        <a href="index.html">
+            <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
+                alt="Rotasia Chennai 2026 Logo" class="logo">
+        </a>
+    </header>
+
+    <main class="main-container">
+        <div class="form-card">
+            <h1 class="form-title">Mr. & Ms. Rotasia</h1>
+            <p class="form-subtitle">Register to be the face of Rotasia Chennai 2026</p>
+
+            <form id="rotasiaForm" action="#" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubName">Rotaract Club Name</label>
+                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC xxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">Rotary International District</label>
+                    <input type="text" id="district" name="district" placeholder="e.g. District xxx" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="yourname@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="instagram">Instagram Handle</label>
+                    <div class="input-icon-wrapper">
+                        <span class="input-icon">@</span>
+                        <input type="text" id="instagram" name="instagram" placeholder="finstein_emp" class="has-icon">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Upload Your Photo (Portfolio Shot)</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="photo" name="photo" accept="image/*" required>
+                        <div class="file-upload-visual">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">Click to upload or drag & drop</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bio">Why do you want to participate?</label>
+                    <textarea id="bio" name="bio" rows="4"
+                        placeholder="Tell us about yourself in a few words..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Register Now</button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Rotasia Chennai. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

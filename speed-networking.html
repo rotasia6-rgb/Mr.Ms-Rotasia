@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Networking - Rotasia Chennai 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <header class="site-header">
+        <a href="index.html">
+            <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
+                alt="Rotasia Chennai 2026 Logo" class="logo">
+        </a>
+    </header>
+
+    <main class="main-container">
+        <div class="form-card">
+            <h1 class="form-title">Speed Networking</h1>
+            <p class="form-subtitle">Where Talent Meets Opportunity</p>
+
+            <div class="form-instructions">
+                <p>A dynamic networking platform bringing together students, Aspirations, freelancers, professionals,
+                    and business owners to create real career and business opportunities.</p>
+                <h3>🎯 Why Attend?</h3>
+                <ul>
+                    <li>✔ Students discover internships, mentorships, and career pathways</li>
+                    <li>✔ Freelancers connect with live projects and long-term clients</li>
+                    <li>✔ Business owners find partners, skilled manpower, and collaborators</li>
+                    <li>✔ Aspirants gain clarity on career opportunities and industry exposure</li>
+                    <li>✔ Build visibility and meaningful connections that lead to action</li>
+                </ul>
+                <p class="highlight">📅 Date: Feb 6 & Feb 7 | ⏰ Time: 9:00 AM – 10:00 AM </p>
+                <p class="urgent">⏳ Last Date to Register: Jan 31st</p>
+                <p class="note">👉 Please carry your business cards for effective networking.</p>
+            </div>
+
+            <form id="speedNetworkingForm">
+
+                <div class="form-group">
+                    <label>Club Type</label>
+                    <select name="clubType" required>
+                        <option value="" disabled selected>Select Item</option>
+                        <option value="College based">College based</option>
+                        <option value="Community based">Community based</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubName">Name of the Club</label>
+                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC Chennai" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">RI District</label>
+                    <input type="text" id="district" name="district" placeholder="e.g. 3232" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Student / Professional</label>
+                    <input type="text" id="category" name="category" placeholder="e.g. Student" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="domain">Domain</label>
+                    <input type="text" id="domain" name="domain" placeholder="e.g. Engineering, Arts, Business"
+                        required>
+                </div>
+
+                <button type="submit" class="submit-btn">Register</button>
+                <div class="back-link-container">
+                    <a href="index.html" class="back-link">← Back to Menu</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Rotasia Chennai. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Idea for Rotaract - Rotasia Chennai 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <header class="site-header">
+        <a href="index.html">
+            <img src="https://rotasia2026chennai.com/wp-content/uploads/2024/07/logo-text-1.png"
+                alt="Rotasia Chennai 2026 Logo" class="logo">
+        </a>
+    </header>
+
+    <main class="main-container">
+        <div class="form-card">
+            <h1 class="form-title">My Idea for Rotaract</h1>
+            <p class="form-subtitle">Turn your Ideas into Rotaract's Identity</p>
+
+            <div class="form-instructions">
+                <p>Present a project that can be adopted by Rotaract clubs across India.</p>
+                <p><strong>One project. One nation. One impact. 🇮🇳</strong></p>
+                <p>From Kanyakumari to Kashmir, Rotaractors come together to build a nationwide movement—driving social
+                    change and defining Rotaract’s identity.</p>
+
+                <h3>💡 What’s in it for You?</h3>
+                <ul>
+                    <li>✔ Give a project idea to unite Rotaractors across India.</li>
+                    <li>✔ Transform ideas into impactful projects</li>
+                    <li>✔ Drive social, professional & community change</li>
+                    <li>✔ Convert ideas into action</li>
+                    <li>✔ Create real impact in the community</li>
+                    <li>✔ The Best Project Idea will be announced! 🏆</li>
+                </ul>
+                <p class="urgent">⏳ Last Date to Register: Jan 31st</p>
+            </div>
+
+            <form id="ideaRotaractForm">
+
+                <div class="form-group">
+                    <label for="fullName">Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubName">Name of the Club</label>
+                    <input type="text" id="clubName" name="clubName" placeholder="e.g. RAC Chennai" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Club Type</label>
+                    <select name="clubType" required>
+                        <option value="" disabled selected>Select Club Type</option>
+                        <option value="College based">College based</option>
+                        <option value="Community based">Community based</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">RI District</label>
+                    <input type="text" id="district" name="district" placeholder="e.g. 3232" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="avenue">Avenue of Service</label>
+                    <input type="text" id="avenue" name="avenue"
+                        placeholder="Club / Community / Professional / International" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectName">Name of the Project</label>
+                    <input type="text" id="projectName" name="projectName" placeholder="Project Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectIdea">Project Idea (250 words)</label>
+                    <textarea id="projectIdea" name="projectIdea" rows="6" placeholder="Describe your idea..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Idea</button>
+                <div class="back-link-container">
+                    <a href="index.html" class="back-link">← Back to Menu</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Rotasia Chennai. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
