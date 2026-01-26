@@ -1,5 +1,7 @@
 /* CSS Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -13,10 +15,13 @@
     --font-body: "Inter", sans-serif;
     --glass-bg: rgba(255, 255, 255, 0.05);
     --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-hover: rgba(255, 255, 255, 0.1);
     --input-bg: rgba(0, 0, 0, 0.3);
     --input-focus-border: #4C24C1;
+    --header-height: 80px;
 }
 
+/* Base Styles - Mobile First */
 body {
     background-color: var(--primary-bg);
     color: var(--text-color);
@@ -27,6 +32,13 @@ body {
     overflow-x: hidden;
     position: relative;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
 }
 
 /* Background Overlay Pattern */
@@ -44,47 +56,68 @@ body {
     pointer-events: none;
 }
 
-/* Header */
+/* Header - High Contrast for Logo */
 .site-header {
-    padding: 2rem;
+    padding: 1rem;
     text-align: center;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    /* Light background for visibility */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .logo {
-    max-width: 250px;
-    height: auto;
+    max-height: 40px;
+    /* Smaller for mobile */
+    width: auto;
+    transition: transform 0.3s ease;
 }
 
-/* Main Container */
+/* Main Container - Mobile Optimized */
 .main-container {
     flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem 1rem;
+    flex-direction: column;
+    padding: 1rem;
+    width: 100%;
+    max-width: 100%;
 }
 
-/* Form Card - Glassmorphism */
+/* Form Card - Mobile First */
 .form-card {
     background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 3rem;
+    border-radius: 16px;
+    /* Slightly smaller radius for mobile */
+    padding: 1.5rem;
+    /* Reduced padding for mobile */
     width: 100%;
-    max-width: 700px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-    animation: fadeIn 0.8s ease-out;
+    margin: 0 auto;
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.6s ease-out;
 }
 
+/* Typography - Mobile First */
 .form-title {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: 1.75rem;
+    /* Readable mobile size */
     font-weight: 800;
     text-align: center;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(90deg, #fff, #ddd);    
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #fff, #ddd);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -92,51 +125,59 @@ body {
 .form-subtitle {
     text-align: center;
     opacity: 0.8;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
 }
 
-/* Form Groups */
+/* Form Groups - Mobile First (Stacked) */
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     width: 100%;
 }
 
 .form-row {
     display: flex;
-    gap: 1.5rem;
-}
-
-.form-row .form-group {
-    flex: 1;
+    flex-direction: column;
+    /* Stack by default on mobile */
+    gap: 1.25rem;
 }
 
 label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.9);
 }
 
-input, select, textarea {
+/* Inputs - Mobile Touch Friendly */
+input,
+select,
+textarea {
     width: 100%;
-    padding: 14px 16px;
+    padding: 12px 14px;
+    /* Comfortable touch target */
     background: var(--input-bg);
     border: 1px solid var(--glass-border);
-    border-radius: 12px;
+    border-radius: 10px;
     color: #fff;
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 16px;
+    /* Prevents iOS zoom on focus */
     transition: all 0.3s ease;
     outline: none;
+    -webkit-appearance: none;
+    /* Normalize mobile appearance */
 }
 
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
     border-color: var(--input-focus-border);
-    box-shadow: 0 0 0 3px rgba(76, 36, 193, 0.2);
-    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px rgba(76, 36, 193, 0.2);
 }
 
+/* Select Arrow Fix */
 select {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -152,7 +193,7 @@ select {
 
 .input-icon {
     position: absolute;
-    left: 16px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
     opacity: 0.6;
@@ -160,14 +201,14 @@ select {
 }
 
 input.has-icon {
-    padding-left: 40px;
+    padding-left: 36px;
 }
 
-/* File Upload */
+/* Mobile File Upload */
 .file-upload-wrapper {
     position: relative;
     width: 100%;
-    height: 100px;
+    height: 90px;
 }
 
 .file-upload-wrapper input[type="file"] {
@@ -184,80 +225,366 @@ input.has-icon {
     height: 100%;
     background: rgba(255, 255, 255, 0.03);
     border: 2px dashed rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
-}
-
-.file-upload-visual.active, .file-upload-wrapper:hover .file-upload-visual {
-    border-color: #E91A83;
-    background: rgba(233, 26, 131, 0.05);
+    padding: 1rem;
+    text-align: center;
 }
 
 .upload-icon {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .upload-text {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     opacity: 0.7;
 }
 
-/* Button */
+/* Mobile Buttons */
 .submit-btn {
     width: 100%;
-    padding: 16px;
-    margin-top: 1rem;
+    padding: 14px;
+    margin-top: 0.5rem;
     border: none;
     border-radius: 300px;
     background: var(--accent-gradient);
     background-size: 200% auto;
     color: #fff;
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.4s ease;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    /* Touch feedback */
+    -webkit-tap-highlight-color: transparent;
 }
 
-.submit-btn:hover {
-    background-position: right center;
-    transform: scale(1.02);
-    box-shadow: 0 10px 20px -5px rgba(233, 26, 131, 0.4);
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* --- Main Menu Grid - Mobile First --- */
+.menu-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Single column for mobile */
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.menu-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: row;
+    /* Horizontal layout for mobile cards? Or vertical? optimizing for vertical list */
+    align-items: center;
+    text-align: left;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Mobile card layout: Icon left, Text right */
+.menu-card {
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.menu-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0;
+    min-width: 50px;
+    text-align: center;
+    filter: drop-shadow(0 0 8px rgba(233, 26, 131, 0.3));
+}
+
+.menu-content {
+    flex: 1;
+}
+
+.menu-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    color: white;
+}
+
+.menu-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+    margin-bottom: 0;
+    display: block;
+    /* Ensure visibility */
+}
+
+.menu-arrow {
+    font-size: 1.25rem;
+    color: #E91A83;
+    opacity: 0.8;
+}
+
+.menu-card:active {
+    background: var(--glass-hover);
+    transform: scale(0.98);
+}
+
+.menu-card.featured {
+    border-color: rgba(233, 26, 131, 0.4);
+    background: linear-gradient(145deg, rgba(233, 26, 131, 0.1), rgba(0, 0, 0, 0));
+}
+
+/* --- Iframe Pages - Mobile Optimize --- */
+.iframe-card {
+    padding: 0;
+    /* Remove padding to maximize space */
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.iframe-container {
+    background: transparent;
+    border-radius: 0;
+    overflow: hidden;
+    /* Calculate full height minus header and some buffer */
+    height: calc(100vh - var(--header-height) - 60px);
+    width: 100%;
+}
+
+.iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.back-link-container {
+    text-align: center;
+    margin: 1rem 0;
 }
 
 /* Footer */
 .site-footer {
-    padding: 2rem;
+    padding: 1.5rem;
     text-align: center;
-    font-size: 0.85rem;
-    opacity: 0.6;
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-top: auto;
 }
 
 /* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* =========================================
+   Desktop / Tablet Expansions (Min-Width)
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    /* Header */
+    .site-header {
+        padding: 1.5rem;
+        height: auto;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        position: relative;
+        margin-bottom: 2rem;
+        border-radius: 0 0 24px 24px;
+        /* Stylish rounded bottom for desktop */
+    }
+
+    .logo {
+        max-height: auto;
+        max-width: 250px;
+    }
+
+    /* Main Container */
+    .main-container {
+        padding: 2rem 1rem;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Form Card */
+    .form-card {
+        padding: 3rem;
+        border-radius: 24px;
+        max-width: 700px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .form-title {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Form Layouts */
     .form-row {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+
+    .menu-card {
         flex-direction: column;
+        /* Vertical cards on desktop */
+        padding: 2.5rem;
+        text-align: center;
+        aspect-ratio: 1/1;
+        /* Square cards look good */
+        justify-content: center;
         gap: 0;
     }
-    
-    .form-card {
-        padding: 2rem 1.5rem;
+
+    .menu-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
     }
-    
-    .form-title {
-        font-size: 2rem;
+
+    .menu-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
     }
+
+    .menu-desc {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Iframe Desktop */
+    .iframe-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        padding: 2rem;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        max-width: 800px;
+        margin-bottom: 2rem;
+    }
+
+    .iframe-container {
+        height: auto;
+        min-height: 800px;
+        border-radius: 12px;
+        background: white;
+    }
+
+    .iframe-container iframe {
+        min-height: 1200px;
+    }
+}
+/* Form Instructions Section */
+.form-instructions {
+    background: rgba(255, 255, 255, 0.05); /* Subtle distinctive background */
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-instructions h3 {
+    font-family: var(--font-heading);
+    color: #fff;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.form-instructions p {
+    margin-bottom: 1rem;
+}
+
+.form-instructions ul {
+    list-style-type: none;
+    padding-left: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-instructions li {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.form-instructions .highlight {
+    background: linear-gradient(90deg, rgba(76, 36, 193, 0.2), transparent);
+    padding: 0.5rem 1rem;
+    border-left: 3px solid #4C24C1;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.form-instructions .urgent {
+    color: #FF5C5C;
+    font-weight: 700;
+}
+
+.form-instructions .note {
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.form-instructions .highlight-box {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    padding: 1rem;
+    background: rgba(233, 26, 131, 0.1);
+    border: 1px dashed rgba(233, 26, 131, 0.5);
+    border-radius: 8px;
+    color: #fff;
 }
